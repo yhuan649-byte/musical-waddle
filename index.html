@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0B0B0D" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta
+      name="description"
+      content="一封写在 2026 年末的信，等你在 2027 年拆开。"
+    />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="color-scheme" content="dark" />
+    <title>寄往 2027 · 一封只给你的信</title>
+
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230B0B0D'/%3E%3Crect x='10.5' y='10.5' width='43' height='43' fill='none' stroke='%23D4B98C' stroke-opacity='.55'/%3E%3Ccircle cx='32' cy='32' r='6.5' fill='%23C83E2B'/%3E%3C/svg%3E"
+    />
+
+    <!--
+      字体是可选增强：Google Fonts 在部分网络环境可能无法访问，
+      因此使用非阻塞加载，并准备了完整的系统衬线体降级方案。
+    -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&amp;family=JetBrains+Mono:wght@300;400&amp;family=Noto+Serif+SC:wght@300;400;500&amp;display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+
+    <link rel="stylesheet" href="./assets/css/style.css" />
+
+    <script>
+      // 同一个标签页内解锁过，刷新时不再重复门禁。
+      try {
+        if (sessionStorage.getItem('letter-unlocked-v1') === '1') {
+          document.documentElement.classList.add('resume');
+        }
+      } catch (error) {}
+    </script>
+  </head>
+
+  <body class="is-locked">
+    <div class="grain" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true">
+      <span id="scrollProgressBar"></span>
+    </div>
+
+    <div class="page" id="page" aria-hidden="true" inert>
+      <canvas class="dust" id="dust" aria-hidden="true"></canvas>
+      <div class="page__wash" aria-hidden="true"></div>
+
+      <header class="site-head">
+        <a class="brand" href="#prologue">
+          <span class="brand__mark" aria-hidden="true"><i></i></span>
+          <span class="brand__text">
+            <span class="brand__cn" id="headerBrandCn">寄往 2027</span>
+            <span class="brand__en" id="headerBrandEn">A LETTER TO 2027</span>
+          </span>
+        </a>
+
+        <nav class="site-nav" id="siteNav" aria-label="篇章导航"></nav>
+
+        <div class="site-head__chapter">
+          <span class="site-head__chapter-label" id="headerChapterLabel">CHAPTER</span>
+          <span class="site-head__chapter-value" id="headerChapter">01 / 03</span>
+        </div>
+      </header>
+
+      <aside class="chapter-rail" id="chapterRail" aria-label="章节索引"></aside>
+
+      <main>
+        <section class="chapter chapter--prologue" id="prologue" data-chapter="0">
+          <header class="chapter-head reveal">
+            <span class="chapter-head__index" data-chapter-index>01</span>
+            <span class="chapter-head__label">
+              <i aria-hidden="true"></i>
+              <span data-chapter-en>PROLOGUE</span>
+              <em>/</em>
+              <span data-chapter-cn>序</span>
+            </span>
+            <span class="chapter-head__meta" data-chapter-meta>2026.12 — 2027.01</span>
+          </header>
+
+          <div class="hero">
+            <div class="hero__halo" aria-hidden="true">
+              <span></span>
+            </div>
+
+            <div class="hero__seal" aria-hidden="true">
+              <span id="heroSeal">新岁</span>
+            </div>
+
+            <p class="hero__kicker reveal">
+              <span id="heroKicker">BEFORE THE CLOCK TURNS</span>
+              <i aria-hidden="true"></i>
+              <span id="heroKickerCn">写在岁末</span>
+            </p>
+
+            <h1 class="hero__title" id="heroTitle" tabindex="-1">
+              <span class="line">
+                <span class="line__inner" id="heroLine1">把一整年，</span>
+              </span>
+              <span class="line">
+                <span class="line__inner" id="heroLine2">折进一封信里。</span>
+              </span>
+            </h1>
+
+            <div class="hero__footer">
+              <div class="hero__lede-wrap reveal">
+                <p class="hero__lede" id="heroLede"></p>
+              </div>
+
+              <div class="hero__signature reveal">
+                <div class="signature-row">
+                  <span class="signature-row__label" id="heroToLabel">TO</span>
+                  <strong class="signature-row__value" id="heroSignature"></strong>
+                </div>
+                <div class="signature-row">
+                  <span class="signature-row__label" id="heroFromLabel">FROM</span>
+                  <span class="signature-row__value signature-row__value--muted" id="heroFrom"></span>
+                </div>
+                <div class="signature-origin">
+                  <span id="heroDate">DECEMBER 2026</span>
+                  <i aria-hidden="true"></i>
+                  <span id="heroTimezone">UTC+08:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="epigraph reveal">
+            <span class="epigraph__rule" aria-hidden="true"></span>
+            <div class="epigraph__copy">
+              <p id="epigraphText">日子大多普通，<br />幸好有人一起吃饭。</p>
+              <span id="epigraphMeta">A NOTE BEFORE WE GO ON</span>
+            </div>
+          </div>
+
+          <section class="gallery" aria-labelledby="galleryTitle">
+            <div class="gallery__head reveal">
+              <div class="gallery__heading">
+                <p class="eyebrow">
+                  <span id="galleryKicker">FRAGMENTS / 2026</span>
+                  <i aria-hidden="true"></i>
+                  <span id="galleryNote">四件没头没尾的小事</span>
+                </p>
+                <h2 class="gallery__title" id="galleryTitle">年度碎片</h2>
+              </div>
+
+              <div class="gallery__controls">
+                <span class="gallery__count" id="galleryCounter">01 / 04</span>
+                <div class="gallery__arrows">
+                  <button class="round-button" id="galleryPrev" type="button" aria-label="上一张年度碎片">
+                    <span aria-hidden="true">←</span>
+                  </button>
+                  <button class="round-button" id="galleryNext" type="button" aria-label="下一张年度碎片">
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="gallery__scroller"
+              id="galleryScroller"
+              tabindex="0"
+              role="group"
+              aria-label="年度记忆卡片，可左右滑动"
+              aria-describedby="galleryHint"
+            >
+              <div class="gallery__track" id="galleryTrack"></div>
+            </div>
+
+            <div class="gallery__foot">
+              <p class="gallery__hint" id="galleryHint">
+                <span class="dot" aria-hidden="true"></span>
+                <span id="galleryHintText">左右滑动，或点击箭头</span>
+              </p>
+              <div class="gallery__meter" aria-hidden="true">
+                <span id="galleryMeter"></span>
+              </div>
+            </div>
+          </section>
+
+          <section class="photo-archive" aria-labelledby="photoArchiveTitle">
+            <div class="photo-archive__head reveal">
+              <div class="photo-archive__heading">
+                <p class="eyebrow">
+                  <span id="photoKicker">CONTACT SHEET / 2026</span>
+                  <i aria-hidden="true"></i>
+                  <span id="photoCountLabel">15 FRAMES</span>
+                </p>
+                <h2 class="photo-archive__title" id="photoArchiveTitle">光影片段</h2>
+              </div>
+
+              <div class="photo-archive__aside">
+                <p class="photo-archive__note" id="photoNote"></p>
+                <button
+                  class="photo-toggle"
+                  id="photoToggle"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="photoGrid"
+                >
+                  <span id="photoToggleLabel">展开全部 15 张</span>
+                  <span class="photo-toggle__icon" aria-hidden="true"><i></i></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="photo-grid" id="photoGrid"></div>
+
+            <div class="photo-archive__foot">
+              <p class="photo-archive__hint">
+                <span class="dot" aria-hidden="true"></span>
+                <span id="photoHint">点击照片 · 放大查看</span>
+              </p>
+              <span class="photo-archive__count" id="photoFootCount">06 / 15 FRAMES</span>
+            </div>
+          </section>
+        </section>
+
+        <section class="chapter chapter--oracle" id="oracle" data-chapter="1">
+          <header class="chapter-head reveal">
+            <span class="chapter-head__index" data-chapter-index>02</span>
+            <span class="chapter-head__label">
+              <i aria-hidden="true"></i>
+              <span data-chapter-en>THE DRAW</span>
+              <em>/</em>
+              <span data-chapter-cn>签</span>
+            </span>
+            <span class="chapter-head__meta" data-chapter-meta>THREE DRAWS / ONE SECRET</span>
+          </header>
+
+          <div class="draw-layout">
+            <div class="draw-copy">
+              <p class="section-kicker reveal">
+                <span id="drawKicker">A LITTLE FORTUNE / 2027</span>
+                <i aria-hidden="true"></i>
+                <span id="drawKickerCn">新年签</span>
+              </p>
+
+              <h2 class="draw-title" id="drawTitle">
+                <span class="line">
+                  <span class="line__inner">新年不保证顺利，</span>
+                </span>
+                <span class="line">
+                  <span class="line__inner">但可以抽个好彩头。</span>
+                </span>
+              </h2>
+
+              <p class="draw-lede reveal" id="drawLede"></p>
+
+              <div class="draw-secret reveal">
+                <span class="draw-secret__no" id="drawSecretNo" aria-hidden="true">03</span>
+                <p id="drawSecret"></p>
+              </div>
+            </div>
+
+            <div class="draw-stage-wrap">
+              <div class="oracle-stage" id="oracleStage">
+                <div class="oracle__ring" aria-hidden="true"></div>
+                <div class="oracle__ring oracle__ring--inner" aria-hidden="true"></div>
+                <div class="oracle__vignette" aria-hidden="true"></div>
+
+                <div class="sign-card" id="signCard">
+                  <span class="sign-card__inner">
+                    <span class="sign-card__face sign-card__back" aria-hidden="false">
+                      <span class="sign-card__frame" aria-hidden="true"></span>
+                      <span class="sign-card__back-top">
+                        <span id="drawBackTop">2027</span>
+                        <span class="sign-card__serial">NO. 2027</span>
+                      </span>
+                      <span class="sign-card__back-center">
+                        <span class="sign-card__back-vertical" id="drawBackVertical">好签</span>
+                        <span class="sign-card__seal" id="drawBackSeal" aria-hidden="true">抽</span>
+                      </span>
+                      <span class="sign-card__back-bottom">
+                        <span id="drawBackHint">TAP TO DRAW</span>
+                        <i aria-hidden="true"></i>
+                      </span>
+                    </span>
+
+                    <span class="sign-card__face sign-card__front" aria-hidden="true">
+                      <span class="sign-card__frame" aria-hidden="true"></span>
+                      <span class="sign-card__front-top">
+                        <span id="signNumber">NO. 00</span>
+                        <span id="signGrade">上上签</span>
+                      </span>
+                      <span class="sign-card__seal sign-card__seal--front" id="signMark" aria-hidden="true">吉</span>
+                      <span class="sign-card__front-body">
+                        <span class="sign-card__sign-title" id="signTitle">考试蒙的全对</span>
+                        <span class="sign-card__sign-copy" id="signBody"></span>
+                      </span>
+                      <span class="sign-card__front-foot">
+                        <span id="signNote"></span>
+                        <span class="sign-card__barcode" aria-hidden="true"></span>
+                      </span>
+                    </span>
+                  </span>
+                  <span class="sign-card__shine" aria-hidden="true"></span>
+                  <button
+                    class="sign-card__hit"
+                    id="signDrawButton"
+                    type="button"
+                    aria-label="抽取一支新年签"
+                  ></button>
+                </div>
+
+                <div class="oracle__shadow" aria-hidden="true"></div>
+              </div>
+
+              <div class="draw-console">
+                <span class="draw-console__count" id="drawCount">尚未抽签</span>
+                <div class="draw-pips" id="drawPips" aria-hidden="true"></div>
+                <p class="draw-console__hint" id="drawFooterHint">轻触卡面 · 抽一支</p>
+              </div>
+
+              <p class="sr-only" id="drawLive" aria-live="polite"></p>
+            </div>
+          </div>
+        </section>
+
+        <section class="chapter chapter--whispers" id="whispers" data-chapter="2">
+          <header class="chapter-head reveal">
+            <span class="chapter-head__index" data-chapter-index>03</span>
+            <span class="chapter-head__label">
+              <i aria-hidden="true"></i>
+              <span data-chapter-en>WHISPERS</span>
+              <em>/</em>
+              <span data-chapter-cn>念</span>
+            </span>
+            <span class="chapter-head__meta" data-chapter-meta>NOTES FOR THE NEW YEAR</span>
+          </header>
+
+          <div class="whispers-layout">
+            <div class="whispers-copy">
+              <p class="section-kicker reveal">
+                <span id="whisperKicker">SMALL TALK, AFTER MIDNIGHT</span>
+                <i aria-hidden="true"></i>
+                <span id="whisperKickerCn">碎碎念</span>
+              </p>
+
+              <h2 class="whisper-title" id="whisperTitle">
+                <span class="line">
+                  <span class="line__inner">有些话，</span>
+                </span>
+                <span class="line">
+                  <span class="line__inner">不用有下文。</span>
+                </span>
+              </h2>
+
+              <p class="whisper-lede reveal" id="whisperLede"></p>
+            </div>
+
+            <div class="whisper-note-wrap">
+              <article class="note-card reveal" id="noteCard">
+                <span class="note-card__fold" aria-hidden="true"></span>
+                <header class="note-card__head">
+                  <span class="note-card__label" id="noteLabel">A NOTE FROM 2026</span>
+                  <span class="note-card__index" id="noteIndex">NO. 000</span>
+                </header>
+                <div class="note-card__body">
+                  <span class="note-card__quote" aria-hidden="true">“</span>
+                  <p id="noteText" aria-live="polite">
+                    这里有几句话，写的时候没想太多。你可以一张一张拆，不必当真。
+                  </p>
+                </div>
+                <footer class="note-card__foot">
+                  <span id="noteMeta">DEC. 2026 / 随手记</span>
+                  <span class="note-card__mark" aria-hidden="true">※</span>
+                </footer>
+              </article>
+
+              <div class="note-actions reveal">
+                <button class="note-draw" id="noteButton" type="button" aria-label="随机拆一张碎碎念">
+                  <span class="note-draw__icon" aria-hidden="true"><i></i></span>
+                  <span class="note-draw__label" id="noteButtonLabel">拆一张</span>
+                  <span class="note-draw__line" aria-hidden="true"></span>
+                </button>
+                <p class="note-actions__hint" id="noteShuffleHint">每轮不重复 · 抽完自动重洗</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="closing">
+            <p class="closing__eyebrow reveal" id="closingEyebrow">THE LAST PAGE / 完</p>
+
+            <div class="closing__grid">
+              <blockquote class="closing__quote reveal" id="closingQuote">
+                <span class="line"><span class="line__inner">新年不必万事胜意。</span></span>
+                <span class="line"><span class="line__inner">想见的人，还能见到就好。</span></span>
+              </blockquote>
+
+              <div class="closing__aside reveal">
+                <p class="closing__body" id="closingBody">就写到这儿。剩下的，见面再说。</p>
+                <div class="closing__from">
+                  <span id="closingFromLabel">FROM</span>
+                  <strong id="closingFrom">一个总和你一起吃饭的人</strong>
+                </div>
+                <span class="closing__meta" id="closingMeta">DECEMBER 2026</span>
+              </div>
+            </div>
+
+            <div class="closing__seal" aria-hidden="true">
+              <span id="closingSeal">安</span>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-foot">
+        <div class="site-foot__watermark" aria-hidden="true">
+          <span id="footerYear">2027</span>
+        </div>
+        <div class="site-foot__meta">
+          <span id="footerMetaLeft">WRITTEN IN DECEMBER 2026</span>
+          <span class="site-foot__line" id="footerLine">— 完 —</span>
+          <span id="footerMetaRight">SEE YOU IN 2027</span>
+        </div>
+      </footer>
+    </div>
+
+    <section class="gate" id="gate" aria-labelledby="gateHeading">
+      <div class="gate__bg-grid" aria-hidden="true"></div>
+      <div class="gate__glow" aria-hidden="true"></div>
+
+      <div class="gate__inner">
+        <div class="gate__meta">
+          <span id="gateBrand">PRIVATE CORRESPONDENCE</span>
+          <span id="gateIssue">NO. 001 · SEALED</span>
+        </div>
+
+        <div class="gate__main">
+          <div class="gate__copy">
+            <p class="gate__overline" id="gateOverline">岁暮天寒 · 见字如晤</p>
+
+            <div class="gate__years" aria-label="2026 到 2027">
+              <span class="gate__year-from" id="gateYearFrom">2026</span>
+              <span class="gate__year-rule" aria-hidden="true"><i></i></span>
+              <span class="gate__year-to" id="gateYearTo">2027</span>
+            </div>
+
+            <div class="gate__heading-row">
+              <span class="gate__seal" aria-hidden="true"><span id="gateSeal">私启</span></span>
+              <h1 class="gate__heading" id="gateHeading">见字如面</h1>
+            </div>
+
+            <p class="gate__intro" id="gateIntro">
+              一封在冬天写好的信。<br />拆开之前，先对一句暗号。
+            </p>
+          </div>
+
+          <div class="gate__aside" aria-hidden="true">
+            <span class="gate__aside-rule"></span>
+            <p class="gate__aside-text" id="gateAside">这里没有大事记，只有一些还热着的小事。</p>
+          </div>
+        </div>
+
+        <form class="gate__form" id="gateForm" novalidate>
+          <div class="gate__form-head">
+            <label for="gateInput">
+              <span id="gateLabel">ACCESS CODE</span>
+              <em id="gateLabelCn">暗号</em>
+            </label>
+            <span class="gate__crypto">SHA-256 / LOCAL</span>
+          </div>
+
+          <div class="gate__field">
+            <input
+              id="gateInput"
+              name="passcode"
+              type="password"
+              inputmode="text"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+              maxlength="64"
+              placeholder="输入你收到的暗号"
+              aria-describedby="gateHint gateError"
+            />
+            <button class="gate__submit" id="gateSubmit" type="submit">
+              <span id="gateSubmitLabel">启封</span>
+              <span class="gate__submit-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div class="gate__form-foot">
+            <p class="gate__hint" id="gateHint">提示：藏在你收到的那条消息里。</p>
+            <p class="gate__error" id="gateError" role="alert"></p>
+          </div>
+        </form>
+
+        <div class="gate__footer">
+          <span id="gateFooterLeft">FOR YOUR EYES ONLY</span>
+          <span class="gate__footer-dot" aria-hidden="true"></span>
+          <span id="gateFooterRight">A SMALL LETTER, SEALED IN DECEMBER</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="gift-layer" id="giftLayer" hidden>
+      <div class="gift-layer__scrim" data-close-gift></div>
+
+      <div
+        class="gift"
+        id="giftDialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="giftTitle"
+        aria-describedby="giftBody"
+      >
+        <span class="gift__frame" aria-hidden="true"></span>
+        <span class="gift__beam" aria-hidden="true"></span>
+
+        <button class="gift__close" id="giftClose" type="button" aria-label="关闭隐藏礼物">
+          <span aria-hidden="true"></span>
+        </button>
+
+        <header class="gift__head">
+          <span class="gift__eyebrow" id="giftEyebrow">HIDDEN EDITION / NO. 03</span>
+          <span class="gift__seal" aria-hidden="true"><span id="giftSeal">礼</span></span>
+        </header>
+
+        <p class="gift__subtitle" id="giftSubtitle">THE REAL GIFT</p>
+        <h2 class="gift__title" id="giftTitle">一张随时兑现的见面券</h2>
+        <p class="gift__body" id="giftBody"></p>
+
+        <div class="gift__fields" id="giftFields"></div>
+
+        <p class="gift__note" id="giftNote"></p>
+
+        <button class="gift__close-text" id="giftCloseText" type="button" data-close-gift>
+          <span id="giftCloseLabel">收好</span>
+          <i aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="photo-viewer" id="photoViewer" hidden>
+      <div class="photo-viewer__scrim" data-close-photo></div>
+
+      <div
+        class="photo-viewer__dialog"
+        id="photoViewerDialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="photoViewerTitle"
+      >
+        <h2 class="sr-only" id="photoViewerTitle">照片查看器</h2>
+
+        <header class="photo-viewer__head">
+          <div class="photo-viewer__meta">
+            <span id="photoViewerEyebrow">PHOTO ARCHIVE / 2026</span>
+            <span class="photo-viewer__counter" id="photoViewerCounter">01 / 15</span>
+          </div>
+
+          <button
+            class="photo-viewer__close"
+            id="photoViewerClose"
+            type="button"
+            aria-label="关闭照片"
+          >
+            <span aria-hidden="true"></span>
+          </button>
+        </header>
+
+        <div class="photo-viewer__stage">
+          <button
+            class="photo-viewer__arrow photo-viewer__arrow--prev"
+            id="photoPrev"
+            type="button"
+            aria-label="上一张照片"
+          >
+            <span aria-hidden="true">←</span>
+          </button>
+
+          <div class="photo-viewer__canvas" id="photoCanvas" aria-busy="true">
+            <img class="photo-viewer__image" id="photoViewerImage" alt="" decoding="async" />
+            <span class="photo-viewer__loading" aria-hidden="true"><i></i></span>
+          </div>
+
+          <button
+            class="photo-viewer__arrow photo-viewer__arrow--next"
+            id="photoNext"
+            type="button"
+            aria-label="下一张照片"
+          >
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+
+        <footer class="photo-viewer__foot">
+          <div class="photo-viewer__caption-wrap">
+            <span class="photo-viewer__tag" id="photoViewerTag"></span>
+            <p class="photo-viewer__caption" id="photoViewerCaption" aria-live="polite"></p>
+          </div>
+          <span class="photo-viewer__hint" id="photoViewerHint">← → 切换 · ESC 关闭</span>
+        </footer>
+      </div>
+    </div>
+
+    <noscript>
+      <div class="noscript">这封信需要 JavaScript 才能拆开，请在浏览器设置中开启后重试。</div>
+    </noscript>
+
+    <script type="module" src="./assets/js/app.js"></script>
+  </body>
+</html>
